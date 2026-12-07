@@ -1,26 +1,1241 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   GLOBAL RESET
+===================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+  background: #29232f;
+  color: #f8f1e9;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 22px 28px;
+  overflow: hidden;
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(30, 23, 36, 0.12),
+      rgba(30, 23, 36, 0.22)
+    ),
+    url("https://assets.experienceniseko.com/general/_688xAUTO_crop_center-center_85_none/youtei_sunset.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(31, 24, 37, 0.06);
+  pointer-events: none;
+}
+
+/* =====================================
+   TOP BAR
+===================================== */
+
+.topbar {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-label,
+.topbar-mark {
+  color: #fffaf5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   SHARED ELEMENTS
+===================================== */
+
+.screen-index {
+  color: #fffaf5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.bottom-note {
+  margin: 26px auto 0;
+  color: #fffaf5;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   HOME SCREEN
+===================================== */
+
+.home-screen {
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+.home-heading {
+  margin-bottom: 32px;
+}
+
+.home-heading h1 {
+  color: #fffaf5;
+  font-size: clamp(32px, 7vw, 42px);
+  font-weight: 600;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 18px rgba(35, 22, 37, 0.15);
+}
+
+.home-heading p {
+  color: #fff5ee;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-shadow: 0 1px 10px rgba(35, 22, 37, 0.2);
+}
+
+/* =====================================
+   MAIN PANEL
+   No enclosing rectangle:
+   let the sunset show through.
+===================================== */
+
+.home-content-panel {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* =====================================
+   GLASS ACTION BUTTONS
+===================================== */
+
+.guest-action {
+  position: relative;
+  width: 100%;
+  min-height: 88px;
+  padding: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+
+  background: rgba(42, 35, 49, 0.91);
+  border: 1px solid rgba(238, 220, 237, 0.28);
+  border-radius: 7px;
+
+  color: #fffaf5;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 18px rgba(24, 17, 29, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.guest-action:hover {
+  background: rgba(54, 45, 62, 0.96);
+  border-color: rgba(255, 241, 248, 0.48);
+  box-shadow:
+    0 7px 22px rgba(24, 17, 29, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.guest-action:active {
+  transform: scale(0.99);
+}
+
+.guest-action:focus-visible {
+  outline: 2px solid #fffaf5;
+  outline-offset: 3px;
+}
+
+/* Main photos button */
+
+.guest-photos {
+  min-height: 104px;
+  background: rgba(42, 43, 55, 0.94);
+  border-color: rgba(185, 207, 231, 0.43);
+}
+
+.guest-photos:hover {
+  background: rgba(49, 52, 67, 0.98);
+}
+
+/* =====================================
+   ACTION ICONS
+===================================== */
+
+.guest-action-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+}
+
+.photos-icon {
+  color: #a9d5f5;
+  background: #344a5d;
+}
+
+.review-icon {
+  color: #f1c477;
+  background: #514331;
+}
+
+.whatsapp-icon {
+  color: #25D366;
+  background: #263f32;
+}
+
+.about-icon {
+  color: #a9c9df;
+  background: #344550;
+}
+
+/* =====================================
+   ACTION BUTTON TEXT
+===================================== */
+
+.guest-action-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.guest-action-content strong {
+  display: block;
+  color: #fffaf5;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.guest-photos .guest-action-content strong {
+  font-size: 17px;
+}
+
+.guest-action-content small {
+  display: block;
+  color: #e5dce6;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.guest-action-arrow {
+  flex-shrink: 0;
+  color: #f4eaf0;
+}
+
+/* =====================================
+   WHATSAPP PLACEHOLDER
+===================================== */
+
+.guest-action-disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+/* =====================================
+   INSTRUCTOR PORTRAIT
+===================================== */
+
+.profile-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background-image:
+    linear-gradient(
+      180deg,
+      transparent 65%,
+      rgba(0, 0, 0, 0.48)
+    ),
+    url("/will.jpeg");
+  background-position: center, center 40%;
+  background-size: cover, 120% auto;
+  background-repeat: no-repeat;
+  box-shadow: 0 8px 25px rgba(25, 17, 29, 0.2);
+}
+
+.photo-caption {
+  position: absolute;
+  left: 15px;
+  bottom: 14px;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* =====================================
+   LANGUAGE SELECTOR
+===================================== */
+
+.language-switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  color: #fffaf5;
+  font-size: 12px;
+}
+
+.language-switcher button {
+  padding: 10px 5px;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 250, 245, 0.85);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.language-switcher button:hover {
+  color: #ffffff;
+}
+
+.language-switcher button.active {
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 1px solid #fffaf5;
+}
+
+/* =====================================
+   SUB PAGES
+===================================== */
+
+.sub-screen {
+  width: 100%;
+  max-width: 470px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding-top: 12px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 45px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: #fffaf5;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.back-button:hover {
+  opacity: 0.8;
+}
+
+.sub-screen h1 {
+  margin-bottom: 14px;
+  color: #fffaf5;
+  font-size: clamp(30px, 7vw, 38px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.section-description {
+  margin-bottom: 28px;
+  color: #f4eaf0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   EMPTY GALLERY
+===================================== */
+
+.empty-state {
+  min-height: 220px;
+  padding: 32px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(42, 35, 49, 0.94);
+  border: 1px solid rgba(238, 220, 237, 0.28);
+  border-radius: 7px;
+  color: #fffaf5;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(24, 17, 29, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.empty-state strong {
+  color: #fffaf5;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.empty-state p {
+  max-width: 280px;
+  color: #e5dce6;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   ABOUT PANEL
+===================================== */
+
+.about-panel {
+  padding: 25px;
+  background: rgba(42, 35, 49, 0.94);
+  border: 1px solid rgba(238, 220, 237, 0.28);
+  border-radius: 7px;
+  box-shadow: 0 5px 18px rgba(24, 17, 29, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.about-panel h2 {
+  margin-bottom: 14px;
+  color: #fffaf5;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.about-panel p {
+  color: #e5dce6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+  width: 100%;
+  max-width: 760px;
+  margin: auto auto 0;
+  padding-top: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer span {
+  color: #fffaf5;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 0 20px 25px;
+  }
+
+  .topbar {
+    padding-top: 20px;
+    padding-bottom: 18px;
+  }
+
+  .home-screen {
+    padding-top: 4px;
+  }
+
+  .home-heading {
+    margin-bottom: 32px;
+  }
+
+  .home-heading h1 {
+    font-size: 36px;
+  }
+
+  .home-heading p {
+    font-size: 14px;
+  }
+
+  .home-content-panel {
+    gap: 13px;
+  }
+
+  .guest-action {
+    min-height: 90px;
+    padding: 16px;
+  }
+
+  .guest-photos {
+    min-height: 104px;
+  }
+
+  .guest-action-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .guest-action-content strong {
+    font-size: 15px;
+  }
+
+  .guest-action-content small {
+    font-size: 12px;
+  }
+
+  .language-switcher {
+    margin-top: 22px;
+  }
+
+  .bottom-note {
+    margin-top: 25px;
+  }
+
+  .footer {
+    padding-top: 45px;
+  }
+}
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .guest-action {
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .guest-action-content strong {
+    font-size: 14px;
+  }
+
+  .guest-action-content small {
+    font-size: 11px;
+  }
+
+  .home-heading h1 {
+    font-size: 32px;
+  }
+}
+
+
+/* SOFTER, ROUNDED DESIGN */
+
+.guest-action {
+  border-radius: 16px;
+  box-shadow:
+    0 6px 22px rgba(24, 17, 29, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.guest-action-icon {
+  border-radius: 11px;
+}
+
+.profile-photo {
+  border-radius: 12px;
+}
+
+.empty-state,
+.about-panel {
+  border-radius: 16px;
+}
+
+
+/* TOP-CENTRED LANGUAGE SELECTOR */
+
+.home-screen > .language-switcher {
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 0 auto 38px;
+  padding: 5px 0;
+}
+
+.home-screen > .language-switcher button {
+  padding: 8px 4px 10px;
+  font-size: 13px;
+  color: rgba(255, 250, 245, 0.85);
+  border-bottom: 2px solid transparent;
+}
+
+.home-screen > .language-switcher button.active {
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.home-screen > .language-switcher span {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =====================================
+   ABOUT PAGE - NEW SECTION DESIGN
+===================================== */
+
+.sub-screen {
+  max-width: 520px;
+  padding-bottom: 20px;
+}
+
+.sub-screen > .screen-index {
+  margin-bottom: 12px;
+}
+
+.sub-screen > h1 {
+  margin-bottom: 24px;
+}
+
+/* Biography card */
+
+.about-panel {
+  padding: 25px;
+  margin-bottom: 22px;
+  background: rgba(42, 35, 49, 0.94);
+  border: 1px solid rgba(238, 220, 237, 0.25);
+  border-radius: 16px;
+}
+
+.about-panel h2 {
+  margin-bottom: 14px;
+  font-size: 23px;
+}
+
+.about-panel p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Separate About sections */
+
+.about-section {
+  margin-top: 18px;
+  padding: 23px;
+  background: rgba(42, 35, 49, 0.92);
+  border: 1px solid rgba(238, 220, 237, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(24, 17, 29, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Section headings */
+
+.about-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+  color: #f1c477;
+}
+
+.about-section-heading > div {
+  min-width: 0;
+}
+
+.about-section-heading h2 {
+  color: #fffaf5;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.about-section-heading p {
+  margin-top: 5px;
+  color: #d7cbd8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Seasons */
+
+.season-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.season-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+}
+
+.season-flag {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.season-row strong {
+  color: #fffaf5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.season-count {
+  color: #fffaf5;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-row small {
+  color: #d7cbd8;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* Qualifications */
+
+.qualification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.qualification-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.qualification-row:first-child {
+  padding-top: 0;
+}
+
+.qualification-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.qualification-row > span {
+  width: 35px;
+  flex-shrink: 0;
+  font-size: 25px;
+}
+
+.qualification-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.qualification-row strong {
+  color: #fffaf5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.qualification-row p {
+  color: #d7cbd8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Teaching approach */
+
+.teaching-section {
+  margin-bottom: 10px;
+}
+
+.teaching-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.teaching-copy p {
+  color: #e8dfe8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 380px) {
+  .about-panel,
+  .about-section {
+    padding: 19px;
+  }
+
+  .season-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto auto;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+
+  .season-row strong {
+    font-size: 12px;
+  }
+
+  .season-row small {
+    font-size: 8px;
+  }
+
+  .season-count {
+    font-size: 19px;
+  }
+}
+
+
+/* =====================================
+   HOMEPAGE INTRO AND PROFILE
+===================================== */
+
+.intro-row {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 18px;
+}
+
+.profile-avatar {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 3px solid rgba(255, 250, 245, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 5px 18px rgba(24, 17, 29, 0.3);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.intro-row .home-heading {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.intro-row .home-heading h1 {
+  font-size: clamp(27px, 6vw, 36px);
+  letter-spacing: -1.2px;
+  margin-bottom: 7px;
+}
+
+.intro-row .home-heading p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.thank-you-message {
+  margin: 0 0 24px;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(25, 17, 29, 0.65);
+}
+
+/* =====================================
+   PRIMARY GOOGLE REVIEW BUTTON
+===================================== */
+
+.guest-action.review-primary {
+  background: #f1c477;
+  border: 1px solid #ffe0a1;
+  box-shadow: 0 7px 24px rgba(24, 17, 29, 0.25);
+}
+
+.guest-action.review-primary:hover {
+  background: #ffda91;
+}
+
+.guest-action.review-primary .guest-action-content strong,
+.guest-action.review-primary .guest-action-arrow {
+  color: #302633;
+}
+
+.guest-action.review-primary .guest-action-content small {
+  color: #493c32;
+}
+
+.guest-action.review-primary .guest-action-icon {
+  color: #302633;
+  background: rgba(48, 38, 51, 0.1);
+}
+
+/* =====================================
+   COMPACT NBS CONTACT SECTION
+===================================== */
+
+.nbs-contact {
+  margin-top: 3px;
+  padding: 19px;
+  background: rgba(42, 35, 49, 0.92);
+  border: 1px solid rgba(238, 220, 237, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(24, 17, 29, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nbs-contact-heading {
+  margin-bottom: 13px;
+  color: #fffaf5;
+  font-size: 15px;
+}
+
+.nbs-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nbs-contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 35px;
+  color: #f5edf5;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.nbs-contact-links a svg:first-child {
+  flex-shrink: 0;
+  color: #a9c9df;
+}
+
+.nbs-contact-links a span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nbs-contact-links a svg:last-child {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* =====================================
+   SMALL ABOUT LINK
+===================================== */
+
+.about-text-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 5px auto 0;
+  padding: 12px 8px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.about-text-link svg {
+  flex-shrink: 0;
+}
+
+.about-text-link small {
+  color: #e5dce6;
+  font-size: 11px;
+}
+
+.about-text-link:hover {
+  opacity: 0.8;
+}
+
+/* =====================================
+   BRIGHT-SCREEN READABILITY
+===================================== */
+
+.app-shell::before {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(30, 23, 36, 0.22),
+      rgba(30, 23, 36, 0.36)
+    ),
+    url("https://assets.experienceniseko.com/general/_688xAUTO_crop_center-center_85_none/youtei_sunset.jpeg");
+}
+
+@media (max-width: 380px) {
+  .profile-avatar {
+    width: 76px;
+    height: 76px;
+  }
+
+  .intro-row {
+    gap: 12px;
+  }
+
+  .intro-row .home-heading h1 {
+    font-size: 27px;
+  }
+
+  .intro-row .home-heading p {
+    font-size: 11px;
+  }
+
+  .nbs-contact {
+    padding: 16px;
+  }
+}
+
+
+.about-me-action {
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  margin-top: 8px;
+}
+
+
+/* FINAL HOMEPAGE POLISH */
+
+/* Remove repeated labels from the homepage */
+.topbar,
+.home-screen > .screen-index,
+.bottom-note,
+.footer {
+  display: none;
+}
+
+/* Keep the introduction compact */
+.home-screen {
+  padding-top: 24px;
+}
+
+.intro-row {
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 18px;
+}
+
+.home-heading {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.home-heading h1 {
+  font-size: clamp(27px, 5.8vw, 38px);
+  letter-spacing: -1.2px;
+  margin-bottom: 8px;
+  white-space: normal;
+}
+
+.home-heading p {
+  color: #fffaf5;
+  font-size: 13px;
+}
+
+.thank-you-message {
+  color: #fffaf5;
+  margin-bottom: 23px;
+}
+
+/* Make availability stand out slightly */
+.availability-action {
+  background: rgba(57, 72, 82, 0.94);
+  border-color: rgba(190, 215, 230, 0.55);
+}
+
+.availability-action:hover {
+  background: rgba(65, 83, 95, 0.98);
+}
+
+/* Make About me a quieter secondary action */
+.about-me-action {
+  min-height: 65px;
+  padding: 12px 15px;
+  margin-top: 3px;
+  background: rgba(42, 35, 49, 0.65);
+  border-color: rgba(238, 220, 237, 0.2);
+  box-shadow: none;
+}
+
+.about-me-action .guest-action-icon {
+  width: 39px;
+  height: 39px;
+}
+
+.about-me-action .guest-action-content strong {
+  font-size: 14px;
+}
+
+/* Improve secondary text visibility */
+.guest-action-content small,
+.nbs-contact-links a {
+  color: #f5edf5;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .home-screen {
+    padding-top: 15px;
+  }
+
+  .intro-row {
+    gap: 13px;
+  }
+
+  .profile-avatar {
+    width: 76px;
+    height: 76px;
+  }
+
+  .home-heading h1 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .home-heading p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-avatar {
+    width: 66px;
+    height: 66px;
+  }
+
+  .home-heading h1 {
+    font-size: 25px;
+  }
+}
+
+
+/* WELSH FLAG */
+.welsh-flag {
+  width: 32px;
+  height: 21px;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+
+/* ABOUT ME BUTTON */
+.about-me-action {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Keep About page above the background */
+.sub-screen {
+  position: relative;
+  z-index: 1;
 }
